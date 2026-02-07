@@ -108,7 +108,7 @@ public:
 		imprimirMatriz(Mundo1Escena2, 0, 0);
 		Sleep(50);
 		imprimirMatriz(FondoJardinMundo1, 0, 0);
-		jugador->setVidad(2);
+		jugador->setVidas(2);
 		deletearPodadoras();
 		setNPodadoras(9); //esta linea fue agregada pq me di cuenta de que cuando se vuelve a iniciar el mundo como ya se declaro antes lo del M1, el numero de podadoras se queda disminuido;
 		generar_podadoras();

@@ -8,22 +8,32 @@ class Jugador : public Entidad
 private:
 	int n_vidas;
 	int frame;
+	vvi* fondo; // Puntero al fondo actual
+
 public:
 	Jugador() {
-		alto = prota_relajado.size();
-		ancho = prota_relajado[0].size();
+		alto = (int)prota_relajado.size();
+		ancho = (int)prota_relajado[0].size();
 		frame = 1;
+		n_vidas = 3;
+		fondo = &FondoJardinMundo1; // Default
 	};
 	~Jugador() {};
+
+	void setFondo(vvi* nuevoFondo) {
+		this->fondo = nuevoFondo;
+	}
 	
 	//setters;
-	void setVidad(int n_vidas) {
+	void setVidas(int n_vidas) {
 		this->n_vidas = n_vidas;
 	}
 	void setX(int x) {
+		if (this->x != x) frame = (frame == 1) ? 2 : 1;
 		this->x = x;
 	}
 	void setY(int y) {
+		if (this->y != y) frame = (frame == 1) ? 2 : 1;
 		this->y = y;
 	}
 	void setDX(int dx) {
@@ -48,36 +58,48 @@ public:
 	int getVidas() {
 		return n_vidas;
 	}
+	int getAncho() {
+		return ancho;
+	}
+	int getAlto() {
+		return alto;
+	}
 
 	void Mover() override {
 
 		if (x + dx >= 0 && x + dx + ancho <= 180) {
+            if (dx != 0) frame = (frame == 1) ? 2 : 1;
 			x += dx;
 		}
 		if (y + dy >= 0 && y + dy + alto <= 70) {
+            if (dy != 0) frame = (frame == 1) ? 2 : 1;
 			y += dy;
 		}
 
 	}
 	void Mostrar() override {
-		//provisionalmente coloco fondojardinMundo 1; pero esta funcion tendra que ser mejorada, tal vez un indice para mundo y esas cosas:
-		if (_kbhit()) {
-			if (frame == 1) {
-				imprimirMatriz(FondoJardinMundo1, prota_mov_frame1, x, y);
-				frame++;
-			}
-			else if (frame == 2) {
-				imprimirMatriz(FondoJardinMundo1, prota_mov_frame2, x, y);
-				frame--;
-			}
-		}
-		else {
-			imprimirMatriz(FondoJardinMundo1,prota_relajado, x, y);
-		}
+        // Seleccionar sprite basado en el frame actual (cambiado en setX/setY/Mover)
+        vvi* spriteActual = (frame == 1) ? &prota_mov_frame1 : &prota_mov_frame2;
+
+        if (fondo != nullptr && !fondo->empty()) {
+            imprimirMatriz(*fondo, *spriteActual, x, y);
+        } else {
+            imprimirMatriz(*spriteActual, x, y);
+        }
 	};
 
 	void Borrar() override {
-		borrarMatriz(FondoJardinMundo1, prota_relajado, x, y);
+        if (fondo != nullptr && !fondo->empty()) {
+		    borrarMatriz(*fondo, prota_relajado, x, y);
+        } else {
+            // Borrado simple con espacios para Mundo 3
+            for(int i=0; i<alto; i++) {
+                for(int j=0; j<ancho; j++) {
+                    Console::SetCursorPosition(x+j, y+i);
+                    cout << " ";
+                }
+            }
+        }
 	};
 
 	void RestarVida() {
@@ -86,4 +108,3 @@ public:
 		}
 	}
 };
-

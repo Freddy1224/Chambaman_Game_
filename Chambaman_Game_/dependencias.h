@@ -14,186 +14,207 @@ using vvi = vector<vector<int>>;
 using vvc = vector<vector<char>>;
 
 void gotoxy(int x, int y) {
-	cout << "\033[" << y +1  << ";" << x + 1 << "H";
+	if (x < 0 || y < 0 || x > 200 || y > 100) return; // Prevencion de crash: evita coordenadas invalidas
+	cout << "\033[" << y + 1 << ";" << x + 1 << "H";
 }
+
 void imprimirMatriz(const vvi &matriz, int x, int y) {
-
-	if (matriz.empty()) return; //para evitar crash;
-
-	for (int i = 0; i < matriz.size(); i++) {
-		gotoxy(x, y + i); // recordar
-		for (int j = 0; j < matriz[0].size(); j++) {
-			/*gotoxy(x+j, y + i);*/
-			switch (matriz[i][j])
-			{
-			case 1: cout << "\033[38;2;255;255;255m"; break;
-			case 2: cout << "\033[38;2;0;0;0m"; break;
-			case 3: cout << "\033[38;2;231;230;230m"; break;
-			case 4: cout << "\033[38;2;255;0;0m"; break ;
-			case 5: cout << "\033[38;2;255;192;0m"; break;
-			case 6: cout << "\033[38;2;255;255;0m"; break;
-			case 7: cout << "\033[38;2;146;208;80m"; break;
-			case 8: cout << "\033[38;2;0;176;240m"; break;
-			case 9: cout << "\033[38;2;0;112;192m"; break;
-			case 10: cout << "\033[38;2;0;32;96m"; break;
-			case 11: cout << "\033[38;2;112;48;160m";  break;
-			case 12: cout << "\033[38;2;131;60;12m";  break;
-			case 13: cout << "\033[38;2;255;219;219m";  break;
-			case 14: cout << "\033[38;2;255;242;204m";  break;
-			case 15: cout << "\033[38;2;242;119;183m"; break;
-			case 16: cout << "\033[38;2;165;165;165m";  break;
-			case 17: cout << "\033[38;2;12;64;207m";  break;
-			case 18: cout << "\033[38;2;89;89;89m";  break;
-			case 19: cout << "\033[38;2;166;119;88m";  break;
-			case 20: cout << "\033[38;2;0;176;80m";  break;
-			case 21: cout << "\033[38;2;18;99;29m";  break;
-			default:
-				break;
-			}
-			if (matriz[i][j]== 0) {
-				std::cout << " ";
-			}
-			else {
-				cout << (char)(219);
-			}
-
-			cout << "\033[0m";
-			
-			
-		}
-		
-	
-	}
-
-}
-void imprimirMatriz(const vvi &fondo, const vvi& matriz, int x, int y) {
-
-	if (matriz.empty() || fondo.empty()) return; //para evitar crash;
+	if (matriz.empty()) return;
 
 	for (int i = 0; i < matriz.size(); i++) {
 		gotoxy(x, y + i);
+        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string lastColor = "";
 		for (int j = 0; j < matriz[0].size(); j++) {
-
+            string newColor = "";
 			switch (matriz[i][j])
 			{
-			case 1: cout << "\033[38;2;255;255;255m"; break;
-			case 2: cout << "\033[38;2;0;0;0m"; break;
-			case 3: cout << "\033[38;2;231;230;230m"; break;
-			case 4: cout << "\033[38;2;255;0;0m"; break;
-			case 5: cout << "\033[38;2;255;192;0m"; break;
-			case 6: cout << "\033[38;2;255;255;0m"; break;
-			case 7: cout << "\033[38;2;146;208;80m"; break;
-			case 8: cout << "\033[38;2;0;176;240m"; break;
-			case 9: cout << "\033[38;2;0;112;192m"; break;
-			case 10: cout << "\033[38;2;0;32;96m"; break;
-			case 11: cout << "\033[38;2;112;48;160m";  break;
-			case 12: cout << "\033[38;2;131;60;12m";  break;
-			case 13: cout << "\033[38;2;255;219;219m";  break;
-			case 14: cout << "\033[38;2;255;242;204m";  break;
-			case 15: cout << "\033[38;2;242;119;183m"; break;
-			case 16: cout << "\033[38;2;165;165;165m";  break;
-			case 17: cout << "\033[38;2;12;64;207m";  break;
-			case 18: cout << "\033[38;2;89;89;89m";  break;
-			case 19: cout << "\033[38;2;166;119;88m";  break;
-			case 20: cout << "\033[38;2;0;176;80m";  break;
-			case 21: cout << "\033[38;2;18;99;29m";  break;
-			default:
-				break;
+			case 1: newColor = "\033[38;2;255;255;255m"; break;
+			case 2: newColor = "\033[38;2;0;0;0m"; break;
+			case 3: newColor = "\033[38;2;231;230;230m"; break;
+			case 4: newColor = "\033[38;2;255;0;0m"; break;
+			case 5: newColor = "\033[38;2;255;192;0m"; break;
+			case 6: newColor = "\033[38;2;255;255;0m"; break;
+			case 7: newColor = "\033[38;2;146;208;80m"; break;
+			case 8: newColor = "\033[38;2;0;176;240m"; break;
+			case 9: newColor = "\033[38;2;0;112;192m"; break;
+			case 10: newColor = "\033[38;2;0;32;96m"; break;
+			case 11: newColor = "\033[38;2;112;48;160m";  break;
+			case 12: newColor = "\033[38;2;131;60;12m";  break;
+			case 13: newColor = "\033[38;2;255;219;219m";  break;
+			case 14: newColor = "\033[38;2;255;242;204m";  break;
+			case 15: newColor = "\033[38;2;242;119;183m"; break;
+			case 16: newColor = "\033[38;2;165;165;165m";  break;
+			case 17: newColor = "\033[38;2;12;64;207m";  break;
+			case 18: newColor = "\033[38;2;89;89;89m";  break;
+			case 19: newColor = "\033[38;2;166;119;88m";  break;
+			case 20: newColor = "\033[38;2;0;176;80m";  break;
+			case 21: newColor = "\033[38;2;18;99;29m";  break;
+			case 22: newColor = "\033[38;2;255;153;0m";  break;
+			case 23: newColor = "\033[38;2;180;198;231m";  break;
+			case 24: newColor = "\033[38;2;35;217;196m";  break;
+			case 25: newColor = "\033[38;2;239;29;116m";  break;
+			default: break;
 			}
+            
+            if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+			line += (matriz[i][j] == 0) ? ' ' : (char)219;
+		}
+        cout << line << "\033[0m"; // print line 
+	}
+}
+
+void imprimirMatriz(const vvi &fondo, const vvi& matriz, int x, int y) {
+	if (matriz.empty() || fondo.empty()) return; 
+
+	for (int i = 0; i < matriz.size(); i++) {
+		gotoxy(x, y + i);
+        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string lastColor = "";
+        
+		for (int j = 0; j < matriz[0].size(); j++) {
+            string newColor = "";
+			switch (matriz[i][j])
+			{
+			case 1: newColor = "\033[38;2;255;255;255m"; break;
+			case 2: newColor = "\033[38;2;0;0;0m"; break;
+			case 3: newColor = "\033[38;2;231;230;230m"; break;
+			case 4: newColor = "\033[38;2;255;0;0m"; break;
+			case 5: newColor = "\033[38;2;255;192;0m"; break;
+			case 6: newColor = "\033[38;2;255;255;0m"; break;
+			case 7: newColor = "\033[38;2;146;208;80m"; break;
+			case 8: newColor = "\033[38;2;0;176;240m"; break;
+			case 9: newColor = "\033[38;2;0;112;192m"; break;
+			case 10: newColor = "\033[38;2;0;32;96m"; break;
+			case 11: newColor = "\033[38;2;112;48;160m";  break;
+			case 12: newColor = "\033[38;2;131;60;12m";  break;
+			case 13: newColor = "\033[38;2;255;219;219m";  break;
+			case 14: newColor = "\033[38;2;255;242;204m";  break;
+			case 15: newColor = "\033[38;2;242;119;183m"; break;
+			case 16: newColor = "\033[38;2;165;165;165m";  break;
+			case 17: newColor = "\033[38;2;12;64;207m";  break;
+			case 18: newColor = "\033[38;2;89;89;89m";  break;
+			case 19: newColor = "\033[38;2;166;119;88m";  break;
+			case 20: newColor = "\033[38;2;0;176;80m";  break;
+			case 21: newColor = "\033[38;2;18;99;29m";  break;
+			case 22: newColor = "\033[38;2;255;153;0m";  break;
+			case 23: newColor = "\033[38;2;180;198;231m";  break;
+			case 24: newColor = "\033[38;2;35;217;196m";  break;
+			case 25: newColor = "\033[38;2;239;29;116m";  break;
+			default: break;
+			}
+            
 			if (matriz[i][j] == 0) {
-				int valorFondo = fondo[y + i][x + j];
+                int valorFondo = 0;
+                if (y + i >= 0 && y + i < (int)fondo.size() && x + j >= 0 && x + j < (int)fondo[0].size()) {
+				    valorFondo = fondo[y + i][x + j];
+                }
 
 				switch (valorFondo)
 				{
-				case 1: cout << "\033[38;2;255;255;255m"; break;
-				case 2: cout << "\033[38;2;0;0;0m"; break;
-				case 3: cout << "\033[38;2;231;230;230m"; break;
-				case 4: cout << "\033[38;2;255;0;0m"; break;
-				case 5: cout << "\033[38;2;255;192;0m"; break;
-				case 6: cout << "\033[38;2;255;255;0m"; break;
-				case 7: cout << "\033[38;2;146;208;80m"; break;
-				case 8: cout << "\033[38;2;0;176;240m"; break;
-				case 9: cout << "\033[38;2;0;112;192m"; break;
-				case 10: cout << "\033[38;2;0;32;96m"; break;
-				case 11: cout << "\033[38;2;112;48;160m";  break;
-				case 12: cout << "\033[38;2;131;60;12m";  break;
-				case 13: cout << "\033[38;2;255;219;219m";  break;
-				case 14: cout << "\033[38;2;255;242;204m";  break;
-				case 15: cout << "\033[38;2;242;119;183m"; break;
-				case 16: cout << "\033[38;2;165;165;165m";  break;
-				case 17: cout << "\033[38;2;12;64;207m";  break;
-				case 18: cout << "\033[38;2;89;89;89m";  break;
-				case 19: cout << "\033[38;2;166;119;88m";  break;
-				case 20: cout << "\033[38;2;0;176;80m";  break;
-				case 21: cout << "\033[38;2;18;99;29m";  break;
-				default:
-					break;
+				case 1: newColor = "\033[38;2;255;255;255m"; break;
+				case 2: newColor = "\033[38;2;0;0;0m"; break;
+				case 3: newColor = "\033[38;2;231;230;230m"; break;
+				case 4: newColor = "\033[38;2;255;0;0m"; break;
+				case 5: newColor = "\033[38;2;255;192;0m"; break;
+				case 6: newColor = "\033[38;2;255;255;0m"; break;
+				case 7: newColor = "\033[38;2;146;208;80m"; break;
+				case 8: newColor = "\033[38;2;0;176;240m"; break;
+				case 9: newColor = "\033[38;2;0;112;192m"; break;
+				case 10: newColor = "\033[38;2;0;32;96m"; break;
+				case 11: newColor = "\033[38;2;112;48;160m";  break;
+				case 12: newColor = "\033[38;2;131;60;12m";  break;
+				case 13: newColor = "\033[38;2;255;219;219m";  break;
+				case 14: newColor = "\033[38;2;255;242;204m";  break;
+				case 15: newColor = "\033[38;2;242;119;183m"; break;
+				case 16: newColor = "\033[38;2;165;165;165m";  break;
+				case 17: newColor = "\033[38;2;12;64;207m";  break;
+				case 18: newColor = "\033[38;2;89;89;89m";  break;
+				case 19: newColor = "\033[38;2;166;119;88m";  break;
+				case 20: newColor = "\033[38;2;0;176;80m";  break;
+				case 21: newColor = "\033[38;2;18;99;29m";  break;
+				case 22: newColor = "\033[38;2;255;153;0m";  break;
+				case 23: newColor = "\033[38;2;180;198;231m";  break;
+				case 24: newColor = "\033[38;2;35;217;196m";  break;
+				case 25: newColor = "\033[38;2;239;29;116m";  break;
+				default: break;
 				}
 
 				if (valorFondo == 0) {
-					cout << " ";
+                    if (lastColor != "") { line += "\033[0m"; lastColor = ""; }
+					line += " ";
 				}
 				else {
-					cout << (char)(219);
+                    if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+					line += (char)(219);
 				}
 			}
 			else {
-				cout << (char)(219);
+                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+				line += (char)(219);
 			}
-
-			cout << "\033[0m";
 		}
+        cout << line << "\033[0m"; 
 	}
-};
+}
+
 void borrarMatriz(const vvi& fondo, const vvi& matriz, int x, int y)
 {
 	if (matriz.empty() || fondo.empty()) return;
 
-	int alto = matriz.size();
-	int ancho = matriz[0].size();
+	int alto = (int)matriz.size();
+	int ancho = (int)matriz[0].size();
 
 	for (int i = 0; i < alto; i++) {
 		gotoxy(x, y + i);
+        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string lastColor = "";
 
 		for (int j = 0; j < ancho; j++) {
+            int valor = 0;
+            if (y + i >= 0 && y + i < fondo.size() && x + j >= 0 && x + j < fondo[0].size()) {
+			    valor = fondo[y + i][x + j];  
+            }
 
-			int valor = fondo[y + i][x + j];  
-
+            string newColor = "";
 			switch (valor)
 			{
-			case 1: cout << "\033[38;2;255;255;255m"; break;
-			case 2: cout << "\033[38;2;0;0;0m"; break;
-			case 3: cout << "\033[38;2;231;230;230m"; break;
-			case 4: cout << "\033[38;2;255;0;0m"; break;
-			case 5: cout << "\033[38;2;255;192;0m"; break;
-			case 6: cout << "\033[38;2;255;255;0m"; break;
-			case 7: cout << "\033[38;2;146;208;80m"; break;
-			case 8: cout << "\033[38;2;0;176;240m"; break;
-			case 9: cout << "\033[38;2;0;112;192m"; break;
-			case 10: cout << "\033[38;2;0;32;96m"; break;
-			case 11: cout << "\033[38;2;112;48;160m"; break;
-			case 12: cout << "\033[38;2;131;60;12m"; break;
-			case 13: cout << "\033[38;2;255;219;219m"; break;
-			case 14: cout << "\033[38;2;255;242;204m"; break;
-			case 15: cout << "\033[38;2;242;119;183m"; break;
-			case 16: cout << "\033[38;2;165;165;165m"; break;
-			case 17: cout << "\033[38;2;12;64;207m"; break;
-			case 18: cout << "\033[38;2;89;89;89m"; break;
-			case 19: cout << "\033[38;2;166;119;88m"; break;
-			case 20: cout << "\033[38;2;0;176;80m"; break;
-			case 21: cout << "\033[38;2;18;99;29m"; break;
+			case 1: newColor = "\033[38;2;255;255;255m"; break;
+			case 2: newColor = "\033[38;2;0;0;0m"; break;
+			case 3: newColor = "\033[38;2;231;230;230m"; break;
+			case 4: newColor = "\033[38;2;255;0;0m"; break;
+			case 5: newColor = "\033[38;2;255;192;0m"; break;
+			case 6: newColor = "\033[38;2;255;255;0m"; break;
+			case 7: newColor = "\033[38;2;146;208;80m"; break;
+			case 8: newColor = "\033[38;2;0;176;240m"; break;
+			case 9: newColor = "\033[38;2;0;112;192m"; break;
+			case 10: newColor = "\033[38;2;0;32;96m"; break;
+			case 11: newColor = "\033[38;2;112;48;160m";  break;
+			case 12: newColor = "\033[38;2;131;60;12m";  break;
+			case 13: newColor = "\033[38;2;255;219;219m";  break;
+			case 14: newColor = "\033[38;2;255;242;204m";  break;
+			case 15: newColor = "\033[38;2;242;119;183m"; break;
+			case 16: newColor = "\033[38;2;165;165;165m";  break;
+			case 17: newColor = "\033[38;2;12;64;207m";  break;
+			case 18: newColor = "\033[38;2;89;89;89m";  break;
+			case 19: newColor = "\033[38;2;166;119;88m";  break;
+			case 20: newColor = "\033[38;2;0;176;80m";  break;
+			case 21: newColor = "\033[38;2;18;99;29m";  break;
+			case 22: newColor = "\033[38;2;255;153;0m";  break;
+			case 23: newColor = "\033[38;2;180;198;231m";  break;
+			case 24: newColor = "\033[38;2;35;217;196m";  break;
+			case 25: newColor = "\033[38;2;239;29;116m";  break;
 			default: break;
 			}
 
-			if (valor == 0) {
-				cout << " ";
-			}
-			else {
-				cout << (char)(219);
-			}
-
-			cout << "\033[0m";
+            if (valor == 0) {
+                if (lastColor != "") { line += "\033[0m"; lastColor = ""; }
+                line += " ";
+            } else {
+                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+                line += (char)(219);
+            }
 		}
+        cout << line << "\033[0m";
 	}
 }
-

@@ -18,6 +18,27 @@
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Bomba.h" />
+    <ClInclude Include="Boss.h" />
+    <ClInclude Include="Controladora.h" />
+    <ClInclude Include="dependencias.h" />
+    <ClInclude Include="Entidad.h" />
+    <ClInclude Include="Jugador.h" />
+    <ClInclude Include="Laser.h" />
+    <ClInclude Include="matrices.h" />
+    <ClInclude Include="Mundo.h" />
+    <ClInclude Include="Mundo1.h" />
+    <ClInclude Include="Mundo3.h" />
+    <ClInclude Include="podadora.h" />
+    <ClInclude Include="Robot.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram.cd" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source.cpp" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{977B5330-70BC-6B5A-E03D-CEC1BABB939B}</ProjectGuid>
@@ -110,19 +131,6 @@
       <AdditionalDependencies />
     </Link>
   </ItemDefinitionGroup>
-  <ItemGroup>
-    <ClCompile Include="Source.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Controladora.h" />
-    <ClInclude Include="dependencias.h" />
-    <ClInclude Include="Entidad.h" />
-    <ClInclude Include="Jugador.h" />
-    <ClInclude Include="matrices.h" />
-    <ClInclude Include="Mundo.h" />
-    <ClInclude Include="Mundo1.h" />
-    <ClInclude Include="podadora.h" />
-  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

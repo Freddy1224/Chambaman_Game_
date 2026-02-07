@@ -13,8 +13,8 @@ public:
 		this->y = y;
 		dx = 0;
 		dy = rand() % 2 + 1;
-		alto = podadora_abajo.size();
-		ancho = podadora_abajo[0].size();
+		alto = (int)podadora_abajo.size();
+		ancho = (int)podadora_abajo[0].size();
 		if (y == 6) {
 			direccion = 1;
 		}

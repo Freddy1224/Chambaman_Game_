@@ -1,10 +1,13 @@
 #pragma once
 #include "matrices.h"
 #include "Mundo1.h"
+#include "Mundo3.h"
+
 class Controladora
 {
 private:
 	Mundo1* M1;
+	Mundo3* M3;
 	bool completadoM1;
 	bool completadoM2;
 	bool completadoM3;
@@ -13,6 +16,7 @@ public:
 	Controladora() {
 		jugador = new Jugador();
 		M1 = new Mundo1(jugador);
+		M3 = nullptr;
 		completadoM1 = false;
 		completadoM2 = false;
 		completadoM3 = false;
@@ -77,11 +81,16 @@ public:
 			switch (opcion)
 			{
 			case 1:
-				M1->IniciarMundo();
-				if (completadoM1 == true) {
-
-					std::cout << " ";
-				};
+				// M1->IniciarMundo();
+				// if (completadoM1 == true) {
+				// 	std::cout << " ";
+				// };
+				
+				// Salto directo a Mundo 3 para pruebas
+				M3 = new Mundo3(jugador);
+				M3->IniciarMundo();
+				delete M3;
+				M3 = nullptr;
 				break;
 			case 2:
 				imprimirMatriz(creditos, 0, 0);
