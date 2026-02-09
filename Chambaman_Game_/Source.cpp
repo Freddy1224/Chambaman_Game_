@@ -4,6 +4,8 @@
 
 int main() {
 	srand((unsigned int)time(0));
+ 
+
 	Console::CursorVisible = false;
 	Controladora *controller = new Controladora; 
 	controller->IniciarJuego();

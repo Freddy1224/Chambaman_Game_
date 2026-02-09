@@ -8,17 +8,48 @@ class Jugador : public Entidad
 private:
 	int n_vidas;
 	int frame;
+    int mundoActual;
+    int cajasRecolectadas;
 	vvi* fondo; // Puntero al fondo actual
+    vvi* s_relajado;
+    vvi* s_frame1;
+    vvi* s_frame2;
 
 public:
 	Jugador() {
-		alto = (int)prota_relajado.size();
-		ancho = (int)prota_relajado[0].size();
 		frame = 1;
 		n_vidas = 3;
-		fondo = &FondoJardinMundo1; // Default
+		mundoActual = 1;
+		cajasRecolectadas = 0;
+		fondo = &FondoJardinMundo1; 
+        s_relajado = &prota_relajado;
+        s_frame1 = &prota_mov_frame1;
+        s_frame2 = &prota_mov_frame2;
+        alto = (int)s_relajado->size();
+        ancho = (int)(*s_relajado)[0].size();
 	};
 	~Jugador() {};
+
+	// Getters and Setters for integration
+	int getMundoActual() { return mundoActual; }
+    void setMundoActual(int m) { 
+        mundoActual = m; 
+        if (m == 1) {
+            s_relajado = &prota_relajado;
+            s_frame1 = &prota_mov_frame1;
+            s_frame2 = &prota_mov_frame2;
+        } else if (m == 2) {
+            s_relajado = &prota2Relajado;
+            s_frame1 = &prota2Frame1;
+            s_frame2 = &prota2Frame2;
+        }
+        alto = (int)s_relajado->size();
+        ancho = (int)(*s_relajado)[0].size();
+    }
+
+	int getCajas() { return cajasRecolectadas; }
+    void setCajas(int c) { cajasRecolectadas = c; }
+	void incCajas() { cajasRecolectadas++; }
 
 	void setFondo(vvi* nuevoFondo) {
 		this->fondo = nuevoFondo;
@@ -28,6 +59,7 @@ public:
 	void setVidas(int n_vidas) {
 		this->n_vidas = n_vidas;
 	}
+
 	void setX(int x) {
 		if (this->x != x) frame = (frame == 1) ? 2 : 1;
 		this->x = x;
@@ -78,8 +110,12 @@ public:
 
 	}
 	void Mostrar() override {
-        // Seleccionar sprite basado en el frame actual (cambiado en setX/setY/Mover)
-        vvi* spriteActual = (frame == 1) ? &prota_mov_frame1 : &prota_mov_frame2;
+        vvi* spriteActual;
+        if (dx == 0 && dy == 0) {
+            spriteActual = s_relajado;
+        } else {
+            spriteActual = (frame == 1) ? s_frame1 : s_frame2;
+        }
 
         if (fondo != nullptr && !fondo->empty()) {
             imprimirMatriz(*fondo, *spriteActual, x, y);
@@ -90,9 +126,8 @@ public:
 
 	void Borrar() override {
         if (fondo != nullptr && !fondo->empty()) {
-		    borrarMatriz(*fondo, prota_relajado, x, y);
+		    borrarMatriz(*fondo, *s_relajado, x, y);
         } else {
-            // Borrado simple con espacios para Mundo 3
             for(int i=0; i<alto; i++) {
                 for(int j=0; j<ancho; j++) {
                     Console::SetCursorPosition(x+j, y+i);

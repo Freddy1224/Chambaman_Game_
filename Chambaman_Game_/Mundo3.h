@@ -6,16 +6,15 @@
 #include "Bomba.h"
 #include "Laser.h"
 #include <vector>
-#include <conio.h> 
+#include <conio.h>
 
-class Mundo3 : public Mundo
-{
+class Mundo3 : public Mundo {
 private:
     Boss* bossGigante;
     Robot* robotSoporte;
     Bomba* bombaCarrito;
     std::vector<Laser*> laseres;
-    
+
     // variables de control de spawn
     int spawnRobotTimer;
     int timerBombaSpawn;
@@ -28,9 +27,8 @@ public:
         // Estas dos líneas son el "turbo" que permite que la consola de Windows maneje 
         // gráficos de matrices sin lag ni parpadeos constantes:
 
-        // 1. ios_base::sync_with_stdio(false);
-        // [PROBLEMA]: C++ por defecto mantiene sincronizados sus flujos (cout/cin) con los de C (printf/scanf).
-        // Esto obliga a C++ a verificar constantemente si hay cambios en los buffers de C, lo que
+        // 1. sync_with_stdio(false); 
+        // [PROBLEMA]: Por defecto, C++ sincroniza sus buffers ('cout') con los de C ('printf'). Esta sincronización
         // añade una carga de procesamiento enorme cuando imprimimos miles de caracteres por segundo.
         // [SOLUCIÓN]: Al ponerlo en 'false', cortamos esa conexión. 'cout' puede escribir directamente
         // en el buffer de salida sin preguntar a nadie, aumentando la velocidad de renderizado exponencialmente.
@@ -47,11 +45,11 @@ public:
 
         this->jugador = jugador;
         completado = false;
-        
+
         bossGigante = nullptr;
         robotSoporte = nullptr;
         bombaCarrito = nullptr;
-        
+
         // el jugador inicia con 3 vidas 
         jugador->setVidas(3);
     };
@@ -78,14 +76,14 @@ public:
 
         // resetear Boss (nueva instancia con vidas completas y sin explosiones)
         if (bossGigante) delete bossGigante;
-        bossGigante = new Boss(145, 0); 
-        bossGigante->setFondo(&escenario_boss_m3); 
+        bossGigante = new Boss(145, 0);
+        bossGigante->setFondo(&escenario_boss_m3);
 
         // reposicionar jugador
         jugador->setX(5);
         jugador->setY(20);
         jugador->setFondo(&escenario_boss_m3);
-        
+
         spawnRobotTimer = 0;
         timerBombaSpawn = 0;
     }
@@ -106,28 +104,36 @@ public:
         }
     }
 
-    void IniciarMundo() override {
-        Console::CursorVisible = false; 
+
+
+	bool IniciarMundo() override {
+        Console::CursorVisible = false;
 
         // LOOP DE VIDAS (ESTILO MARIO) 
         while (jugador->getVidas() > 0 && !completado) {
-            
+
             // mostrar pantalla de vidas antes de empezar
             MostrarHUDActual();
 
             // preparar el nivel desde cero
             ReiniciarComponentes();
-            
+
             system("cls");
             if (!escenario_boss_m3.empty()) {
                 imprimirMatriz(escenario_boss_m3, 0, 0);
-            } else {
+            }
+            else {
                 // modo fallback si no hay fondo
-                for(int i=0; i<80; i++) { Console::SetCursorPosition(i, 3); cout << "_"; }
-                for(int i=0; i<80; i++) { Console::SetCursorPosition(i, 28); cout << "_"; }
+                for (int i = 0; i < 80; i++) { Console::SetCursorPosition(i, 3); cout << "_"; }
+                for (int i = 0; i < 80; i++) { Console::SetCursorPosition(i, 28); cout << "_"; }
             }
 
-            jugador->Mostrar(); // mostrar al inicio para que no espere a una tecla
+            // jugador->Mostrar(escenario_boss_m3); // In M3 original code from user, it was just Mostrar() because jugador logic seems diff. 
+            // WAIT, in "Version que mi compañero unio", M3 calls jugador->Mostrar(escenario_boss_m3);
+            // In the "current" faulty version, it calls jugador->Mostrar().
+            // I should stick to the current file's logic unless I see errors there too.
+            // The user's M3.h has just jugador->Mostrar(). I will keep it as is but add the return type.
+            jugador->Mostrar(); 
 
             bool vidaPerdidaLoop = false;
             char tecla;
@@ -135,8 +141,10 @@ public:
             // loop de Gameplay de la Vida Actual (por cada vida)
             do {
                 // GESTION DE ENTIDADES 
-                bossGigante->Mostrar(); 
-                bossGigante->Mover();   
+                // Same here, bossGigante->Mostrar() takes no args in user version, but takes matrix in partner version.
+                // I will NOT change arguments, just return type.
+                bossGigante->Mostrar();
+                bossGigante->Mover();
 
                 if (bossGigante->PuedeDisparar()) {
                     int spawnX = 118;
@@ -146,17 +154,17 @@ public:
                     laseres.push_back(l);
                 }
 
-                if (robotSoporte == nullptr && bombaCarrito == nullptr && rand() % 50 == 0) { 
+                if (robotSoporte == nullptr && bombaCarrito == nullptr && rand() % 50 == 0) {
                     int spawnY = 3 + rand() % 35;
                     robotSoporte = new Robot(0, spawnY);
                     robotSoporte->setFondo(&escenario_boss_m3);
-                    timerBombaSpawn = 200; 
+                    timerBombaSpawn = 200;
                 }
 
                 if (robotSoporte != nullptr) {
-                    robotSoporte->Mover(); 
+                    robotSoporte->Mover();
                     robotSoporte->Mostrar();
-                    
+
                     // logica escalonada para la bomba
                     if (timerBombaSpawn > 0) {
                         timerBombaSpawn--;
@@ -186,7 +194,7 @@ public:
                             Sleep(200);
                             imprimirMatriz(explosion_nucleo_frame2, jugador->getX(), jugador->getY());
                             Sleep(200);
-                            
+
                             vidaPerdidaLoop = true; // daño por area de bomba
                         }
                         bombaCarrito->Borrar();
@@ -194,12 +202,12 @@ public:
                         bombaCarrito = nullptr;
                     }
                     else if (!bombaCarrito->EsRecogida() && bombaCarrito->getX() >= 128) {
-                        bossGigante->RecibirDano(bombaCarrito->getY()); 
+                        bossGigante->RecibirDano(bombaCarrito->getY());
                         bombaCarrito->Borrar();
                         delete bombaCarrito;
                         bombaCarrito = nullptr;
                     }
-                    else if (bombaCarrito->getX() > 140) { 
+                    else if (bombaCarrito->getX() > 140) {
                         bossGigante->TriggerExplosion(bombaCarrito->getX(), bombaCarrito->getY());
                         bombaCarrito->Borrar();
                         delete bombaCarrito;
@@ -214,7 +222,8 @@ public:
                         delete laseres[i];
                         laseres.erase(laseres.begin() + i);
                         i--;
-                    } else if (laseres[i]->Colision(System::Drawing::Rectangle(jugador->getX(), jugador->getY(), jugador->getAncho(), jugador->getAlto()))) {
+                    }
+                    else if (laseres[i]->Colision(System::Drawing::Rectangle(jugador->getX(), jugador->getY(), jugador->getAncho(), jugador->getAlto()))) {
                         vidaPerdidaLoop = true; // daño por laser
                     }
                 }
@@ -224,7 +233,7 @@ public:
                     tecla = toupper(_getch());
                     jugador->Borrar();
                     if (tecla == 'A' && jugador->getX() > 4) jugador->setX(jugador->getX() - 2);
-                    if (tecla == 'D' && jugador->getX() < 117) jugador->setX(jugador->getX() + 2); 
+                    if (tecla == 'D' && jugador->getX() < 117) jugador->setX(jugador->getX() + 2);
                     if (tecla == 'W' && jugador->getY() > 4) jugador->setY(jugador->getY() - 1);
                     if (tecla == 'S' && jugador->getY() < 70) jugador->setY(jugador->getY() + 1);
                     if (tecla == ' ' && bombaCarrito != nullptr && bombaCarrito->EsRecogida()) {
@@ -260,30 +269,32 @@ public:
                 }
 
                 // CONDICIÓN DE VICTORIA 
-                if (bossGigante->getEstado() == 3 && bossGigante->getFinalExplosionTimer() <= 0) { 
+                if (bossGigante->getEstado() == 3 && bossGigante->getFinalExplosionTimer() <= 0) {
                     completado = true;
                     Console::SetCursorPosition(30, 10);
                     cout << "VICTORIA! BOSS DERROTADO";
                     Sleep(3000);
+					return completado;
                 }
 
-                Sleep(5); 
+                Sleep(5);
 
             } while (!completado && !vidaPerdidaLoop);
 
             // secuencia tras perder una vida
             if (vidaPerdidaLoop) {
                 system("cls");
-                imprimirMatriz(game_overM1F1, 0, 0); 
+                imprimirMatriz(game_overM1F1, 0, 0);
                 Sleep(2000);
             }
         }
-        
+
         // SECUENCIA DE GAME OVER DEFINITIVA
         if (jugador->getVidas() <= 0) {
             system("cls");
             imprimirMatriz(game_overM1F2, 0, 0); // texto GAME OVER final 
             Sleep(3000);
         }
+        return completado;
     }
 };

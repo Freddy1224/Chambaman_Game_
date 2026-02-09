@@ -19,19 +19,27 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="aliado.h" />
     <ClInclude Include="Bomba.h" />
     <ClInclude Include="Boss.h" />
+    <ClInclude Include="Caja.h" />
+    <ClInclude Include="Carrito.h" />
     <ClInclude Include="Controladora.h" />
     <ClInclude Include="dependencias.h" />
     <ClInclude Include="Entidad.h" />
     <ClInclude Include="Jugador.h" />
     <ClInclude Include="Laser.h" />
     <ClInclude Include="matrices.h" />
+    <ClInclude Include="Meta.h" />
     <ClInclude Include="Mundo.h" />
     <ClInclude Include="Mundo1.h" />
+    <ClInclude Include="Mundo2.h" />
     <ClInclude Include="Mundo3.h" />
+    <ClInclude Include="Paredes.h" />
     <ClInclude Include="podadora.h" />
     <ClInclude Include="Robot.h" />
+    <ClInclude Include="RobotM1.h" />
+    <ClInclude Include="TrabajadorTorpe.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

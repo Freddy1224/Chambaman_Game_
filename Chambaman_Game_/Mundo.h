@@ -12,7 +12,9 @@ public:
 	Mundo() {};
 	~Mundo() {};
 
-	virtual void IniciarMundo() = 0;
+	virtual bool IniciarMundo() = 0;
+
+
 
 };
 

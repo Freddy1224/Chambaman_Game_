@@ -15,10 +15,19 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="aliado.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Bomba.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Boss.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Caja.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Carrito.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Controladora.h">
@@ -39,19 +48,34 @@
     <ClInclude Include="matrices.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Meta.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Mundo.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Mundo1.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Mundo2.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Mundo3.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Paredes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="podadora.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Robot.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="RobotM1.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TrabajadorTorpe.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

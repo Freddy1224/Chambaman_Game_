@@ -14,7 +14,7 @@ using vvi = vector<vector<int>>;
 using vvc = vector<vector<char>>;
 
 void gotoxy(int x, int y) {
-	if (x < 0 || y < 0 || x > 200 || y > 100) return; // Prevencion de crash: evita coordenadas invalidas
+	if (x < 0 || y < 0 || x > 200 || y > 100) return; // prevencion de crash: evita coordenadas invalidas
 	cout << "\033[" << y + 1 << ";" << x + 1 << "H";
 }
 
@@ -23,9 +23,9 @@ void imprimirMatriz(const vvi &matriz, int x, int y) {
 
 	for (int i = 0; i < matriz.size(); i++) {
 		gotoxy(x, y + i);
-        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string line = ""; // buffer:imprime la fila de golpe para evitar parpadeo (flicker) osea enves de imprimir cuadrito por cuadrito llamando 400 veces imprrime una fila entera de la matriz :v
         string lastColor = "";
-		for (int j = 0; j < matriz[0].size(); j++) {
+		for (int j = 0; j < matriz[i].size(); j++) {
             string newColor = "";
 			switch (matriz[i][j])
 			{
@@ -57,7 +57,7 @@ void imprimirMatriz(const vvi &matriz, int x, int y) {
 			default: break;
 			}
             
-            if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+            if (newColor != lastColor) { line += newColor; lastColor = newColor; } // optimizacion: evita imprimir colores duplicados
 			line += (matriz[i][j] == 0) ? ' ' : (char)219;
 		}
         cout << line << "\033[0m"; // print line 
@@ -69,10 +69,10 @@ void imprimirMatriz(const vvi &fondo, const vvi& matriz, int x, int y) {
 
 	for (int i = 0; i < matriz.size(); i++) {
 		gotoxy(x, y + i);
-        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string line = ""; // buffer:imprime la fila de golpe para evitar parpadeo (flicker) osea enves de imprimir cuadrito por cuadrito llamando 400 veces imprrime una fila entera de la matriz :v
         string lastColor = "";
         
-		for (int j = 0; j < matriz[0].size(); j++) {
+		for (int j = 0; j < matriz[i].size(); j++) {
             string newColor = "";
 			switch (matriz[i][j])
 			{
@@ -145,12 +145,12 @@ void imprimirMatriz(const vvi &fondo, const vvi& matriz, int x, int y) {
 					line += " ";
 				}
 				else {
-                    if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+                    if (newColor != lastColor) { line += newColor; lastColor = newColor; } // optimizacion: evita imprimir colores duplicados
 					line += (char)(219);
 				}
 			}
 			else {
-                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // optimizacion: evita imprimir colores duplicados
 				line += (char)(219);
 			}
 		}
@@ -167,7 +167,7 @@ void borrarMatriz(const vvi& fondo, const vvi& matriz, int x, int y)
 
 	for (int i = 0; i < alto; i++) {
 		gotoxy(x, y + i);
-        string line = ""; // Buffer: imprime la fila de golpe para evitar parpadeo (flicker)
+        string line = ""; // buffer:imprime la fila de golpe para evitar parpadeo (flicker) osea enves de imprimir cuadrito por cuadrito llamando 400 veces imprrime una fila entera de la matriz :v
         string lastColor = "";
 
 		for (int j = 0; j < ancho; j++) {
@@ -211,7 +211,7 @@ void borrarMatriz(const vvi& fondo, const vvi& matriz, int x, int y)
                 if (lastColor != "") { line += "\033[0m"; lastColor = ""; }
                 line += " ";
             } else {
-                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // Optimizacion: evita imprimir colores duplicados
+                if (newColor != lastColor) { line += newColor; lastColor = newColor; } // optimizacion: evita imprimir colores duplicados
                 line += (char)(219);
             }
 		}
