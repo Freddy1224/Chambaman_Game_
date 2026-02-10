@@ -1,0 +1,303 @@
+classDiagram
+    %% Inheritance Relationships
+    Entidad <|-- Jugador
+    Entidad <|-- Bomba
+    Entidad <|-- Boss
+    Entidad <|-- Caja
+    Entidad <|-- Laser
+    Entidad <|-- Meta
+    Entidad <|-- Paredes
+    Entidad <|-- Robot
+    Entidad <|-- TrabajadorTorpe
+    Entidad <|-- Podadora
+    Entidad <|-- Aliado
+    Aliado <|-- Carrito
+    Aliado <|-- RobotM1
+
+    Mundo <|-- Mundo1
+    Mundo <|-- Mundo2
+    Mundo <|-- Mundo3
+    
+    %% Composition Relationships (Life-cycle dependency)
+    %% Controladora Creates and Destroys these objects
+    Controladora *-- Mundo1 : Composition
+    Controladora *-- Mundo2 : Composition
+    Controladora *-- Mundo3 : Composition
+    Controladora *-- Jugador : Composition
+    
+    %% Entities owned by specific Worlds (Composition)
+    Mundo1 *-- Podadora
+    Mundo1 *-- Paredes
+    Mundo1 *-- Meta
+    Mundo1 *-- RobotM1
+
+    Mundo2 *-- Paredes
+    Mundo2 *-- Meta
+    Mundo2 *-- Caja
+    Mundo2 *-- TrabajadorTorpe
+    Mundo2 *-- Carrito
+
+    Mundo3 *-- Boss
+    Mundo3 *-- Robot
+    Mundo3 *-- Bomba
+    Mundo3 *-- Laser
+
+    %% Aggregation Relationships (Has-a, but independent lifecycle)
+    %% Mundo uses Jugador but does not destroy it (Controladora does)
+    Mundo o-- Jugador : Aggregation
+
+    class Entidad {
+        <<Abstract>>
+        #int x
+        #int y
+        #int dx
+        #int dy
+        #int alto
+        #int ancho
+        +Entidad()
+        +~Entidad()
+        +getX() int
+        +getY() int
+        +getDX() int
+        +getDY() int
+        +getAncho() int
+        +getAlto() int
+        +setX(int val)
+        +setY(int val)
+        +setDX(int val)
+        +setDY(int val)
+        +Mover()*
+        +Mostrar()*
+        +Borrar()*
+        +Area() Rectangle
+        +Colision(Rectangle area) bool
+    }
+
+    class Aliado {
+        <<Abstract>>
+        +Aliado()
+        +~Aliado()
+        +Mover()*
+        +Mostrar()*
+        +Borrar()*
+    }
+
+    class Jugador {
+        -int n_vidas
+        -int frame
+        -int mundoActual
+        -int cajasRecolectadas
+        -vvi* fondo
+        -vvi* s_relajado
+        -vvi* s_frame1
+        -vvi* s_frame2
+        +Jugador()
+        +~Jugador()
+        +setMundoActual(int m)
+        +setCajas(int c)
+        +incCajas()
+        +setFondo(vvi* nuevoFondo)
+        +setVidas(int n_vidas)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +RestarVida()
+    }
+
+    class Bomba {
+        -bool activo
+        -int timer
+        -bool recogida
+        -int velocidadLanzamiento
+        -vvi* fondo
+        +Bomba(int x, int y)
+        +setFondo(vvi* f)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +Activar()
+        +Lanzar()
+        +Exploto() bool
+        +EsActiva() bool
+        +EsRecogida() bool
+        +SetPos(int px, int py)
+    }
+
+    class Boss {
+        -int vidas
+        -int estado
+        -int timer
+        -int tiempoAtaque
+        -vector~bool~ nucleosActivos
+        -int animacionExplosion
+        -bool redibujar
+        -vvi* fondo
+        -int expX
+        -int expY
+        -bool explosionActiva
+        -int finalExplosionTimer
+        +Boss(int x, int y)
+        +setFondo(vvi* f)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +TriggerExplosion(int px, int py)
+        +RecibirDano(int hitY) bool
+        +getEstado() int
+        +getVidas() int
+        +isExplosionActiva() bool
+        +PuedeDisparar() bool
+    }
+
+    class Caja {
+        -bool recolectada
+        +Caja(int x, int y)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +estaRecolectada() bool
+        +recolectar()
+    }
+
+    class Carrito {
+        -int usosRestantes
+        -bool activo
+        -int offsetX
+        -int offsetY
+        +Carrito()
+        +activar(int jugadorX, int jugadorY)
+        +desactivar()
+        +seguirJugador(int jugadorX, int jugadorY)
+        +usarEscudo()
+        +estaActivo() bool
+        +getUsosRestantes() int
+        +Mover()
+        +Mostrar()
+        +Borrar()
+    }
+
+    class Laser {
+        -vvi* fondo
+        +Laser(int x, int y)
+        +setFondo(vvi* f)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +FueraDePantalla() bool
+    }
+
+    class Meta {
+        +Meta(int x, int y, int alto, int ancho)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+    }
+
+    class Paredes {
+        +Paredes(int x, int y, int alto, int ancho)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+    }
+
+    class Robot {
+        -int tiempoVida
+        -vvi* fondo
+        -bool haDejadoBomba
+        +Robot(int x, int y)
+        +setFondo(vvi* f)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +DebeDejarBomba() bool
+        +DebeDesaparecer() bool
+    }
+
+    class RobotM1 {
+        -int frame
+        +RobotM1()
+        +Mover()
+        +Mostrar()
+        +Borrar()
+        +setFrame(int frame)
+    }
+
+    class Podadora {
+        -int direccion
+        -int n_frames
+        +Podadora(int x, int y)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+    }
+
+    class TrabajadorTorpe {
+        -int direccion
+        -int frame
+        -int velocidad
+        +TrabajadorTorpe(int x, int y)
+        +Mover()
+        +Mostrar()
+        +Borrar()
+    }
+
+    class Mundo {
+        <<Abstract>>
+        #Jugador* jugador
+        #bool completado
+        +Mundo()
+        +~Mundo()
+        +IniciarMundo()* bool
+    }
+
+    class Mundo1 {
+        -vector~Podadora*~ podadoras
+        -vector~Paredes*~ paredesM1
+        -Meta* metaM1
+        -RobotM1* robot
+        -int n_podadoras
+        -int n_paredes
+        +Mundo1(Jugador* jugador)
+        +~Mundo1()
+        +ReinicioDeValores()
+        +IniciarMundo() bool
+    }
+
+    class Mundo2 {
+        -vector~Paredes*~ paredesM2
+        -Meta* metaM2
+        -vector~Caja*~ cajasM2
+        -vector~TrabajadorTorpe*~ trabajadores
+        -Carrito* carrito
+        -int n_paredes
+        -int n_cajas
+        -int n_trabajadores
+        -int cajasRequeridas
+        +Mundo2(Jugador* jugador)
+        +~Mundo2()
+        +IniciarMundo() bool
+    }
+
+    class Mundo3 {
+        -Boss* bossGigante
+        -Robot* robotSoporte
+        -Bomba* bombaCarrito
+        -vector~Laser*~ laseres
+        -int spawnRobotTimer
+        -int timerBombaSpawn
+        +Mundo3(Jugador* jugador)
+        +~Mundo3()
+        +ReiniciarComponentes()
+        +IniciarMundo() bool
+    }
+
+    class Controladora {
+        -Mundo1* M1
+        -Mundo2* M2
+        -Mundo3* M3
+        -Jugador* jugador
+        +Controladora()
+        +~Controladora()
+        +Menu() int
+        +IniciarJuego()
+    }

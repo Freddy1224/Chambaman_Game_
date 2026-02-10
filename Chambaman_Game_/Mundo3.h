@@ -271,9 +271,6 @@ public:
                 // CONDICIÓN DE VICTORIA 
                 if (bossGigante->getEstado() == 3 && bossGigante->getFinalExplosionTimer() <= 0) {
                     completado = true;
-                    Console::SetCursorPosition(30, 10);
-                    cout << "VICTORIA! BOSS DERROTADO";
-                    Sleep(3000);
 					return completado;
                 }
 

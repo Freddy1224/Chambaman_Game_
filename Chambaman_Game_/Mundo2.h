@@ -222,6 +222,9 @@ public:
 
 	void animacion_inicialM2() {
 		system("cls");
+		imprimirMatriz(Pregunta_Mundo2, 0, 0);
+		Sleep(3000);
+		system("cls");
 		imprimirMatriz(mundo2_instrucciones, 0, 0);
 		_getch();
 		imprimirMatriz(mundo2_instrucciones2, 0, 0);

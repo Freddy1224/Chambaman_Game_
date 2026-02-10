@@ -86,9 +86,18 @@ public:
 					}
 					M2 = new Mundo2(jugador);
 					
-					// Ejecutar Mundo 2 (falta instruccion intermedia quizas, pero seguimos logica basica)
+					// Ejecutar Mundo 2
 					completadoM2 = M2->IniciarMundo();
-					_getch();
+					
+					if (completadoM2) {
+						// Secuencia Cinematica Transicion M2 -> M3
+						system("cls");
+						imprimirMatriz(Cinematica_IA_1, 0, 0); _getch(); system("cls");
+						imprimirMatriz(Cinematica_IA_2, 0, 0); _getch(); system("cls");
+						imprimirMatriz(Cinematica_Humano_1, 0, 0); _getch(); system("cls");
+						imprimirMatriz(Cinematica_Humano_2, 0, 0); _getch(); system("cls");
+						imprimirMatriz(Cinematica_Final_M2_M3, 0, 0); _getch(); system("cls");
+					}
 				}
 
 				// Si M2 completado, ir a M3
@@ -97,6 +106,27 @@ public:
 					M3 = new Mundo3(jugador);
 					completadoM3 = M3->IniciarMundo();
 					
+					if (completadoM3) {
+						// Secuencia de Victoria Final
+						system("cls");
+						imprimirMatriz(YouWin, 0, 0);
+						_getch();
+						system("cls");
+						imprimirMatriz(Pregunta_Mundo3, 0, 0);
+						Sleep(4000); // Sin interaccion
+						system("cls");
+						// Animacion Despido (Loop hasta presionar tecla)
+						while (!_kbhit()) {
+							system("cls");
+							imprimirMatriz(Despido_Chambaman_F1, 0, 0);
+							Sleep(500);
+							system("cls");
+							imprimirMatriz(Despido_Chambaman_F2, 0, 0);
+							Sleep(500);
+						}
+						_getch(); // Consumir tecla para volver al menu
+					}
+
 					// Limpieza post-juego
 					delete M3; 
 					M3 = nullptr;
