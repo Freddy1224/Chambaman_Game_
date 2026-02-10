@@ -127,12 +127,6 @@ public:
                 for (int i = 0; i < 80; i++) { Console::SetCursorPosition(i, 3); cout << "_"; }
                 for (int i = 0; i < 80; i++) { Console::SetCursorPosition(i, 28); cout << "_"; }
             }
-
-            // jugador->Mostrar(escenario_boss_m3); // In M3 original code from user, it was just Mostrar() because jugador logic seems diff. 
-            // WAIT, in "Version que mi compañero unio", M3 calls jugador->Mostrar(escenario_boss_m3);
-            // In the "current" faulty version, it calls jugador->Mostrar().
-            // I should stick to the current file's logic unless I see errors there too.
-            // The user's M3.h has just jugador->Mostrar(). I will keep it as is but add the return type.
             jugador->Mostrar(); 
 
             bool vidaPerdidaLoop = false;
@@ -141,8 +135,7 @@ public:
             // loop de Gameplay de la Vida Actual (por cada vida)
             do {
                 // GESTION DE ENTIDADES 
-                // Same here, bossGigante->Mostrar() takes no args in user version, but takes matrix in partner version.
-                // I will NOT change arguments, just return type.
+              
                 bossGigante->Mostrar();
                 bossGigante->Mover();
 
@@ -232,10 +225,10 @@ public:
                 if (_kbhit()) {
                     tecla = toupper(_getch());
                     jugador->Borrar();
-                    if (tecla == 'A' && jugador->getX() > 4) jugador->setX(jugador->getX() - 2);
-                    if (tecla == 'D' && jugador->getX() < 117) jugador->setX(jugador->getX() + 2);
-                    if (tecla == 'W' && jugador->getY() > 4) jugador->setY(jugador->getY() - 1);
-                    if (tecla == 'S' && jugador->getY() < 70) jugador->setY(jugador->getY() + 1);
+                    if (tecla == 'A' && jugador->getX() > 4) jugador->setX(jugador->getX() - 4);
+                    if (tecla == 'D' && jugador->getX() < 117) jugador->setX(jugador->getX() + 4);
+                    if (tecla == 'W' && jugador->getY() > 4) jugador->setY(jugador->getY() - 2);
+                    if (tecla == 'S' && jugador->getY() + jugador->getAlto() < 70) jugador->setY(jugador->getY() + 2);
                     if (tecla == ' ' && bombaCarrito != nullptr && bombaCarrito->EsRecogida()) {
                         bombaCarrito->Lanzar();
                     }

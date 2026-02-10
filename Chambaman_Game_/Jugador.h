@@ -10,7 +10,7 @@ private:
 	int frame;
     int mundoActual;
     int cajasRecolectadas;
-	vvi* fondo; // Puntero al fondo actual
+	vvi* fondo; 
     vvi* s_relajado;
     vvi* s_frame1;
     vvi* s_frame2;
@@ -30,7 +30,7 @@ public:
 	};
 	~Jugador() {};
 
-	// Getters and Setters for integration
+	// Getters and Setters 
 	int getMundoActual() { return mundoActual; }
     void setMundoActual(int m) { 
         mundoActual = m; 

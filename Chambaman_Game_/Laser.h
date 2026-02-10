@@ -9,7 +9,7 @@ public:
     Laser(int x, int y) {
         this->x = x;
         this->y = y;
-        this->dx = -2; 
+        this->dx = -1; 
         this->dy = 0;
         this->fondo = nullptr;
         

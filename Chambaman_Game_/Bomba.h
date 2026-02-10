@@ -19,7 +19,7 @@ public:
         this->dy = 0;
         this->activo = false;
         this->recogida = false;
-        this->timer = 100; 
+        this->timer = 2000; 
         this->velocidadLanzamiento = 3;
         this->fondo = nullptr;
 

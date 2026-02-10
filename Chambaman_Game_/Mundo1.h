@@ -31,10 +31,7 @@ public:
 		
 	};
 	~Mundo1() {
-        // En el original de compañeros borran al jugador aqui, lo cual es peligroso
-        // si la controladora tambien lo borra. Pero seguire su logica si asi lo tienen.
-        // Espera, la controladora de compañeros tambien hace delete jugador. 
-        // Eso causaria crash. Quitaremos el delete jugador de aqui.
+
 		for (auto p : podadoras) delete p;
 		podadoras.clear();
 		for (auto p : paredesM1) delete p;

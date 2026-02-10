@@ -13,6 +13,7 @@ private:
     int animacionExplosion;
     bool nucleosAnteriores[3];
     bool redibujar;
+    bool redibujarExplosion;
     vvi* fondo; 
 
 
@@ -40,6 +41,7 @@ public:
         animacionExplosion = 0;
         fondo = nullptr;
         redibujar = true; 
+        redibujarExplosion = false;
 
         expX = 0; expY = 0; expTimer = 0;
         explosionActiva = false;
@@ -61,16 +63,17 @@ public:
         // explosion final epica 
         if (finalExplosionTimer > 0) {
             finalExplosionTimer--;
-            redibujar = true;
+            redibujarExplosion = true;
             if (finalExplosionTimer == 0) {
                 limpiezaPendiente = true;
+                redibujar = true;
             }
         }
 
         // explosion independiente
         if (explosionActiva) {
             expTimer++;
-			redibujar = true; // forzar redibujo para frames de explosion (hace un efecto de parpadeo que no previ XD)
+            redibujarExplosion = true;
             if (expTimer > 12) { 
                 explosionActiva = false;
                 expTimer = 0;
@@ -105,7 +108,7 @@ public:
     }
 
     void Mostrar() override {
-        if (!redibujar) return;
+        if (!redibujar && !redibujarExplosion) return;
 
         // limpiar rastro de explosión si es necesario
         if (limpiezaPendiente && fondo != nullptr && !fondo->empty()) {
@@ -120,42 +123,46 @@ public:
             limpiezaPendiente = false;
         }
 
-        // dibujar Boss
-        vvi* spriteActual = nullptr;
-        switch (estado) {
-        case 0: spriteActual = &boss3_normal; break;
-        case 1: spriteActual = &boss3_atacando; break;
-        case 2: spriteActual = &boss3_nucleo_desactivado; break;
-        case 3: spriteActual = &boss3_derrotado; break;
-        }
+        if (redibujar) {
+            // dibujar Boss
+            vvi* spriteActual = nullptr;
+            switch (estado) {
+            case 0: spriteActual = &boss3_normal; break;
+            case 1: spriteActual = &boss3_atacando; break;
+            case 2: spriteActual = &boss3_nucleo_desactivado; break;
+            case 3: spriteActual = &boss3_derrotado; break;
+            }
 
-        if (spriteActual != nullptr && !spriteActual->empty()) {
-            this->ancho = (int)(*spriteActual)[0].size();
-            this->alto = (int)spriteActual->size();
-            if (fondo != nullptr && !fondo->empty())
-                imprimirMatriz(*fondo, *spriteActual, x, y);
-            else 
-                imprimirMatriz(*spriteActual, x, y);
-        }
-
-        // dibujar Nucleos
-        int coreX = x - 16;
-        int coreOffsetsY[] = { 3, 27, 51 };
-
-        for (int i = 0; i < 3; i++) {
-            vvi* spriteNucleo = &nucleo_azul; 
-            if (estado == 3 || (estado == 2 && !nucleosActivos[i])) spriteNucleo = &nucleo_rojo;
-            else if (estado == 1) spriteNucleo = &nucleo_morado;
-
-            if (!spriteNucleo->empty()) {
+            if (spriteActual != nullptr && !spriteActual->empty()) {
+                this->ancho = (int)(*spriteActual)[0].size();
+                this->alto = (int)spriteActual->size();
                 if (fondo != nullptr && !fondo->empty())
-                    imprimirMatriz(*fondo, *spriteNucleo, coreX, y + coreOffsetsY[i]);
-                else
-                    imprimirMatriz(*spriteNucleo, coreX, y + coreOffsetsY[i]);
+                    imprimirMatriz(*fondo, *spriteActual, x, y);
+                else 
+                    imprimirMatriz(*spriteActual, x, y);
+            }
+
+            // dibujar Nucleos
+            int coreX = x - 16;
+            int coreOffsetsY[] = { 3, 27, 51 };
+
+            for (int i = 0; i < 3; i++) {
+                vvi* spriteNucleo = &nucleo_azul; 
+                if (estado == 3 || (estado == 2 && !nucleosActivos[i])) spriteNucleo = &nucleo_rojo;
+                else if (estado == 1) spriteNucleo = &nucleo_morado;
+
+                if (!spriteNucleo->empty()) {
+                    if (fondo != nullptr && !fondo->empty())
+                        imprimirMatriz(*fondo, *spriteNucleo, coreX, y + coreOffsetsY[i]);
+                    else
+                        imprimirMatriz(*spriteNucleo, coreX, y + coreOffsetsY[i]);
+                }
             }
         }
 
         // explosion Final (Triple)
+        int coreX = x - 16;
+        int coreOffsetsY[] = { 3, 27, 51 };
         if (finalExplosionTimer > 0) {
             vvi* explosion = (finalExplosionTimer % 8 < 4) ? &explosion_nucleo_frame1 : &explosion_nucleo_frame2;
             if (!explosion->empty()) {
@@ -179,6 +186,7 @@ public:
         }
 
         redibujar = false; 
+        redibujarExplosion = false;
     }
 
     void Borrar() override {

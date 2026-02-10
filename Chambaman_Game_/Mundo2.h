@@ -31,7 +31,7 @@ public:
 
 		jugador->setX(20);
 		jugador->setY(30);
-		// jugador->setCajasRecolectadas(0); // This method doesnt exist in our unified version, we use constructor init
+		
 
 		metaM2 = new Meta(173, 20, 7, 18);
 
